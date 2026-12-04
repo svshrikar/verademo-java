@@ -65,7 +65,7 @@ jobs:
     # This includes steps like installing compilers or runtimes (`actions/setup-node`
     # or others). This is typically only required for manual builds.
     # - name: Setup runtime (example)
-    #   uses: actions/setup-example@v1
+    #   uses: actions/setup-example@v4
 
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
