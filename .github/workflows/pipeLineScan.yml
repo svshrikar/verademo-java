@@ -51,7 +51,7 @@ jobs:
     - name: Create Baseline
       run: java -Dpipeline.debug=true -jar pipeline-scan.jar --veracode_api_id "${{secrets.VERACODE_API_ID}}" --veracode_api_key "${{secrets.VERACODE_API_KEY}}" --file "Package/verademo.war" --json_output_file="baseline.json" --fail_on_severity="Very High, High" --fail_on_cwe="80" || true 
     - name: Upload Baseline
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
           name: baseline
           path: baseline.json
@@ -73,12 +73,12 @@ jobs:
     - name: Unzip the Pipeline Scanner
       run: unzip pipeline-scan-LATEST.zip
     - name: download baseline
-      uses: actions/download-artifact@v1
+      uses: actions/download-artifact@v4
       with:
        name: baseline
        path: baseline
     - name: download warfile
-      uses: actions/download-artifact@v1
+      uses: actions/download-artifact@v4
       with:
        name: Package
     - name: Scan with baseline
